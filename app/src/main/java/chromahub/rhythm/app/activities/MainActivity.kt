@@ -406,7 +406,7 @@ class MainActivity : AppCompatActivity() {
                                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                                     ) {
                                         Image(
-                                            painter = painterResource(id = R.drawable.rhythm_splash_logo),
+                                            painter = painterResource(id = R.drawable.ic_launcher_foreground_png),
                                             contentDescription = stringResource(R.string.cd_rhythm_logo),
                                             modifier = Modifier.size(56.dp)
                                         )
