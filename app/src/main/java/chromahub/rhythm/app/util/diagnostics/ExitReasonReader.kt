@@ -11,6 +11,7 @@ import android.content.Context
 import android.os.Build
 import android.util.Log
 import androidx.core.content.edit
+import androidx.annotation.RequiresApi
 import chromahub.rhythm.app.shared.data.model.AppSettings
 
 /**
@@ -71,6 +72,7 @@ object ExitReasonReader {
         return recordedCount
     }
 
+    @RequiresApi(Build.VERSION_CODES.R)
     internal fun isNotableReason(reason: Int): Boolean {
         return when (reason) {
             ApplicationExitInfo.REASON_CRASH,
@@ -82,6 +84,7 @@ object ExitReasonReader {
         }
     }
 
+    @RequiresApi(Build.VERSION_CODES.R)
     internal fun reasonLabel(reason: Int): String {
         return when (reason) {
             ApplicationExitInfo.REASON_ANR -> "ANR"
@@ -94,6 +97,7 @@ object ExitReasonReader {
         }
     }
 
+    @RequiresApi(Build.VERSION_CODES.R)
     private fun formatExitReport(
         exit: ApplicationExitInfo,
         previousSession: SessionMarker.PreviousSession?
@@ -120,6 +124,7 @@ object ExitReasonReader {
         }.trim()
     }
 
+    @RequiresApi(Build.VERSION_CODES.R)
     private fun extractTraceSummary(exit: ApplicationExitInfo): String? {
         return runCatching {
             val stream = exit.traceInputStream ?: return null
