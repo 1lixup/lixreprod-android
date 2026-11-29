@@ -6,6 +6,7 @@
 package chromahub.rhythm.app.infrastructure.audio.dsp
 
 import android.media.AudioDeviceInfo
+import android.os.Build
 import android.util.Log
 import androidx.annotation.OptIn
 import androidx.media3.common.AudioAttributes
@@ -201,13 +202,13 @@ class RhythmAudioSinkCoordinator(
     }
 
     override fun setOffloadMode(offloadMode: Int) {
-        primarySink.setOffloadMode(offloadMode)
-        fallbackSink?.setOffloadMode(offloadMode)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) primarySink.setOffloadMode(offloadMode)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) fallbackSink?.setOffloadMode(offloadMode)
     }
 
     override fun setOffloadDelayPadding(delayInFrames: Int, paddingInFrames: Int) {
-        primarySink.setOffloadDelayPadding(delayInFrames, paddingInFrames)
-        fallbackSink?.setOffloadDelayPadding(delayInFrames, paddingInFrames)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) primarySink.setOffloadDelayPadding(delayInFrames, paddingInFrames)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) fallbackSink?.setOffloadDelayPadding(delayInFrames, paddingInFrames)
     }
 
     override fun setAudioOutputProvider(audioOutputProvider: AudioOutputProvider) {

@@ -1463,7 +1463,7 @@
     <string name="streaming_open_full_settings">Abrir configurações completas</string>
     <string name="streaming_open_full_settings_desc">Abre as configurações gerais do app, compartilhadas entre os modos</string>
     <string name="streaming_switch_to_local_mode">Trocar para o modo local</string>
-    <string name="streaming_switch_to_local_mode_desc">Retorna à navegação de musica local</string>
+    <string name="streaming_switch_to_local_mode_desc">Retorna à navegação de música local</string>
     <string name="streaming_status_title">Status de transmissão</string>
     <string name="streaming_status_selected_service">Selecionado: %1$s</string>
     <string name="streaming_status_connected">Conta conectada</string>
