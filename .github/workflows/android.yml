@@ -79,3 +79,12 @@ jobs:
           app/build/outputs/apk/github/debug/*.apk
           build_info.txt
         retention-days: 14
+    - name: Upload APK artifacts
+      if: success() && github.event_name == 'push'
+      uses: actions/upload-artifact@v7
+      with:
+        name: lixreprod-apk-${{ github.run_number }}
+        path: |
+          app/build/outputs/apk/github/release/*.apk
+          app/build/outputs/apk/github/debug/*.apk
+        retention-days: 14
