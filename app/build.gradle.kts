@@ -27,7 +27,7 @@ ksp {
 }
 
 android {
-    namespace = "chromahub.lixreprod.app"
+    namespace = "chromahub.rhythm.app"
     compileSdk {
         version = release(37) {
             minorApiLevel = 2
