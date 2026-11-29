@@ -27,7 +27,7 @@ ksp {
 }
 
 android {
-    namespace = "chromahub.rhythm.app"
+    namespace = "chromahub.lixreprod.app"
     compileSdk {
         version = release(37) {
             minorApiLevel = 2
@@ -35,7 +35,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "chromahub.rhythm.app"
+        applicationId = "chromahub.lixreprod.app"
         minSdk = 26
         targetSdk = 37
         
@@ -69,7 +69,7 @@ android {
     productFlavors {
         create("fdroid") {
             dimension = "distribution"
-            applicationId = "chromahub.rhythm.app"
+            applicationId = "chromahub.lixreprod.app"
             
             // F-Droid build: Enable all features (FOSS ethos)
             buildConfigField("boolean", "ENABLE_YOUTUBE_MUSIC", "true")
@@ -86,7 +86,7 @@ android {
         
         create("github") {
             dimension = "distribution"
-            applicationId = "chromahub.rhythm.app"
+            applicationId = "chromahub.lixreprod.app"
             
             // GitHub releases: Enable all features (same as F-Droid)
             buildConfigField("boolean", "ENABLE_YOUTUBE_MUSIC", "true")
