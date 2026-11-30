@@ -178,6 +178,9 @@ fun PlayerScreen(
     expansionFractionProvider: () -> Float = { expansionFraction }
 ) {
     val playerThemeId by appSettings.playerThemeId.collectAsState()
+    val sharinganBackgroundUri by appSettings.sharinganBackgroundUri.collectAsState()
+    val sharinganBackgroundStyle by appSettings.sharinganBackgroundStyle.collectAsState()
+    val sharinganAccent by appSettings.sharinganAccent.collectAsState()
     var showFullScreenLyrics by remember { mutableStateOf(false) }
 
     val handleBackNavigation by remember(showFullScreenLyrics, expansionFractionProvider) {
@@ -865,6 +868,9 @@ fun PlayerScreen(
             onSeek = onSeek,
             onBack = onBack,
             onLyricsClick = { showFullScreenLyrics = true },
+            backgroundUri = sharinganBackgroundUri,
+            backgroundStyle = sharinganBackgroundStyle,
+            accent = sharinganAccent,
             modifier = modifier
         )
     } else {
