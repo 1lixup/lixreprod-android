@@ -146,8 +146,8 @@ object ImageUtils {
         
         // Use a simple drawable placeholder instead of generating one dynamically
         // This avoids expensive file I/O operations on the main thread
-        placeholder(R.drawable.rhythm_logo)
-        error(R.drawable.rhythm_logo)
+        placeholder(R.drawable.lixreprod_icon)
+        error(R.drawable.lixreprod_icon)
         
         // Add memory caching with a safe key
         val safeKey = when {
