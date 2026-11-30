@@ -343,7 +343,11 @@ class MainActivity : AppCompatActivity() {
                         streamingMusicViewModel.getSourceTypeName(streamingCurrentService)
                     }
 
+                    var showUchihaAwakening by rememberSaveable { mutableStateOf(true) }
                     Box(modifier = Modifier.fillMaxSize()) {
+                        if (showUchihaAwakening) {
+                            UchihaAwakeningOverlay(onFinished = { showUchihaAwakening = false })
+                        }
                         AnimatedVisibility(
                             visible = isInitialized,
                             enter = fadeIn(animationSpec = tween(1000, easing = androidx.compose.animation.core.EaseOutCubic)) + 
