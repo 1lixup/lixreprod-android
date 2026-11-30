@@ -5,6 +5,8 @@
 
 package chromahub.rhythm.app.shared.presentation.screens.player
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -27,7 +29,11 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -64,6 +71,19 @@ internal fun SharinganPlayerScreen(
     onLyricsClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // Reveal the iris vertically like an eye opening; keep the effect brief and subtle.
+    var eyeOpened by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { eyeOpened = true }
+    val eyeOpenFraction by animateFloatAsState(
+        targetValue = if (eyeOpened) 1f else 0.08f,
+        animationSpec = tween(durationMillis = 820, delayMillis = 120),
+        label = "sharinganEyeOpen"
+    )
+    val eyeFade by animateFloatAsState(
+        targetValue = if (eyeOpened) 1f else 0.82f,
+        animationSpec = tween(durationMillis = 520, delayMillis = 100),
+        label = "sharinganEyeFade"
+    )
     val progressValue = progress().coerceIn(0f, 1f)
     val duration = (song?.duration ?: 0L).coerceAtLeast(0L)
     val current = (duration * progressValue).toLong()
@@ -127,7 +147,15 @@ internal fun SharinganPlayerScreen(
                     .fillMaxSize()
                     .background(Brush.radialGradient(listOf(Color(0x66000000), Color(0xCC050305))))
             )
-            SharinganEye(modifier = Modifier.fillMaxWidth(0.74f))
+            SharinganEye(
+                modifier = Modifier
+                    .fillMaxWidth(0.74f)
+                    .graphicsLayer {
+                        scaleX = 0.98f
+                        scaleY = eyeOpenFraction
+                        alpha = eyeFade
+                    }
+            )
         }
         Spacer(Modifier.weight(0.45f))
 
