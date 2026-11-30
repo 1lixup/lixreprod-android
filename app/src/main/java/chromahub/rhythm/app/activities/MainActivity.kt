@@ -327,7 +327,7 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
 
-                    // Show the initialization loader until the music library is ready.
+                    // Keep the player visible while the music library initializes in the background.
                     val isInitialized by musicViewModel.isInitialized.collectAsState()
                     LaunchedEffect(isInitialized) {
                         if (isInitialized) {
@@ -345,7 +345,8 @@ class MainActivity : AppCompatActivity() {
                     var showUchihaAwakening by rememberSaveable { mutableStateOf(true) }
                     Box(modifier = Modifier.fillMaxSize()) {
                         if (showUchihaAwakening) {
-                            UchihaAwakeningOverlay(onFinished = { showUchihaAwakening = false })                        }
+                            UchihaAwakeningOverlay(onFinished = { showUchihaAwakening = false })
+                        }
                         AnimatedVisibility(
                             visible = true,
                             enter = fadeIn(animationSpec = tween(1000, easing = androidx.compose.animation.core.EaseOutCubic)) + 
