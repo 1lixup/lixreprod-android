@@ -370,125 +370,58 @@ fun AboutScreen(
             }
 
             item {
-                Text(
-                    text = context.getString(R.string.settings_about_credits),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(bottom = 8.dp, top = 18.dp)
-                )
-
-                DeveloperCard(
-                    name = "Anjishnu Nandi",
-                    githubUsername = "cromaguy",
-                    avatarUrl = "https://github.com/cromaguy.png",
-                    supportUrl = "https://ko-fi.com/anjishnunandi",
-                    teamTitle = context.getString(R.string.settings_about_team_chromahub),
-                    teamDescription = context.getString(R.string.settings_about_team_desc),
-                    openUrl = openUrl
-                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 18.dp)
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        text = "1LIXUP",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
+                        text = "Lixreprod",
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = "Desarrollado y mantenido por 1LIXUP.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    Text(
+                        text = "Proyecto de código abierto",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = "Lixreprod está basado en Rhythm, creado originalmente por Anjishnu Nandi (cromaguy), y conserva sus avisos de copyright y la licencia GNU GPL versión 3 o posterior.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        text = "Ver proyecto original en GitHub",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.clickable {
+                            openUrl("https://github.com/cromaguy/Rhythm")
+                        }
+                    )
+                    Text(
+                        text = "La licencia completa y las licencias de las bibliotecas de terceros se conservan en el apartado de licencias de código abierto.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
-
-            item {
-                val maintainerItems = remember(context, haptics) {
-                    listOf(
-                        createCommunityMemberItem(
-                            context = context,
-                            haptics = haptics,
-                            name = "Izzy",
-                            role = "Manages updates on IzzyOnDroid",
-                            githubUsername = "IzzySoft",
-                            avatarUrl = "https://github.com/IzzySoft.png"
-                        ),
-                        createCommunityMemberItem(
-                            context = context,
-                            haptics = haptics,
-                            name = "linsui",
-                            role = "Manages updates on F-Droid",
-                            githubUsername = "linsui",
-                            avatarUrl = "https://github.com/linsui.png"
-                        ),
-                        createCommunityMemberItem(
-                            context = context,
-                            haptics = haptics,
-                            name = "Licaon_Kter",
-                            role = "Manages updates on F-Droid",
-                            githubUsername = "licaon-kter",
-                            avatarUrl = "https://github.com/licaon-kter.png"
-                        )
-                    )
-                }
-                Material3SettingsGroup(
-                    title = context.getString(R.string.about_community_group_maintainers),
-                    items = maintainerItems,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer
-                )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                val collaboratorItems = remember(context, haptics) {
-                    listOf(
-                        createCommunityMemberItem(
-                            context = context,
-                            haptics = haptics,
-                            name = "theovilardo",
-                            role = "Guide & PixelPlayer's Lead Dev",
-                            githubUsername = "theovilardo",
-                            avatarUrl = "https://github.com/theovilardo.png"
-                        ),
-                        createCommunityMemberItem(
-                            context = context,
-                            haptics = haptics,
-                            name = "Nick",
-                            role = "Guide & Gramophone's Maintainer",
-                            githubUsername = "nift4",
-                            avatarUrl = "https://github.com/nift4.png"
-                        ),
-                        createCommunityMemberItem(
-                            context = context,
-                            haptics = haptics,
-                            name = "vivi",
-                            role = "Guide & Vivi Music's Lead Dev",
-                            githubUsername = "vivizzz007",
-                            avatarUrl = "https://github.com/vivizzz007.png"
-                        ),
-                        createCommunityMemberItem(
-                            context = context,
-                            haptics = haptics,
-                            name = "Alex",
-                            role = "Lyrically API's Lead Dev",
-                            githubUsername = "Paxsenix0",
-                            avatarUrl = "https://github.com/Paxsenix0.png"
-                        )
-                    )
-                }
-                Material3SettingsGroup(
-                    title = context.getString(R.string.about_community_group_collaborators),
-                    items = collaboratorItems,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer
-                )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                val designTestingItems = remember(context, haptics) {
-                    listOf(
-                        createCommunityMemberItem(
-                            context = context,
-                            haptics = haptics,
-                            name = "itzKane",
-                            role = "UI Concept Designer",
-                            githubUsername = "soykane",
-                            avatarUrl = "https://github.com/soykane.png"
-                        )
-                    )
-                }
-                Material3SettingsGroup(
-                    title = context.getString(R.string.about_community_group_design_testing),
-                    items = designTestingItems,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer
-                )
-            }
-
-
 
             item {
                 val actionItems = listOf(
