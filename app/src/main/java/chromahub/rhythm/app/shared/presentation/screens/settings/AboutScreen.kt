@@ -233,7 +233,7 @@ fun AboutScreen(
                             horizontalArrangement = Arrangement.Center
                         ) {
                             Image(
-                                painter = painterResource(id = chromahub.rhythm.app.R.drawable.rhythm_splash_logo),
+                                painter = painterResource(id = chromahub.rhythm.app.R.drawable.lixreprod_icon),
                                 contentDescription = context.getString(R.string.updates_rhythm_logo_cd),
                                 modifier = Modifier.size(82.dp)
                             )
