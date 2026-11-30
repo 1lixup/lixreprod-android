@@ -41,8 +41,8 @@ internal fun UchihaAwakeningOverlay(onFinished: () -> Unit) {
     LaunchedEffect(Unit) {
         // Begin with the eye almost closed, then reveal the Sharingan in one fluid motion.
         delay(180)
-        eyeOpening.animateTo(1f, tween(1050, easing = FastOutSlowInEasing))
-        irisScale.animateTo(1f, tween(520, easing = FastOutSlowInEasing))
+        // Start the activation cue as the eyelids begin to open, rather than
+        // after the reveal; this keeps the visual and sound in sync.
         try {
             MediaPlayer.create(context, R.raw.sharingan_activation)?.let { player ->
                 player.setOnCompletionListener { it.release() }
@@ -51,6 +51,8 @@ internal fun UchihaAwakeningOverlay(onFinished: () -> Unit) {
         } catch (_: Exception) {
             // Audio is optional; never block app startup.
         }
+        eyeOpening.animateTo(1f, tween(1050, easing = FastOutSlowInEasing))
+        irisScale.animateTo(1f, tween(520, easing = FastOutSlowInEasing))
         delay(1050)
         eyeAlpha.animateTo(0f, tween(420, easing = FastOutSlowInEasing))
         onFinished()
