@@ -90,17 +90,32 @@ internal fun SharinganPlayerScreen(
     val title = song?.title?.takeIf { it.isNotBlank() } ?: "Sin reproducción"
     val artist = song?.artist?.takeIf { it.isNotBlank() } ?: "Elegí una canción"
 
-    Column(
+    Box(
         modifier = modifier
             .fillMaxSize()
             .background(
                 Brush.verticalGradient(
                     colors = listOf(Color(0xFF19070D), SharinganBlack, Color(0xFF050406))
                 )
-            )
-            .padding(horizontal = 24.dp, vertical = 18.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+            ),
+        contentAlignment = Alignment.Center
     ) {
+        SharinganEye(
+            modifier = Modifier
+                .fillMaxWidth(0.92f)
+                .aspectRatio(1f)
+                .graphicsLayer {
+                    alpha = 0.20f
+                    scaleX = 1.08f
+                    scaleY = 1.08f
+                }
+        )
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 24.dp, vertical = 18.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -128,9 +143,9 @@ internal fun SharinganPlayerScreen(
         Spacer(Modifier.weight(0.45f))
         Box(
             modifier = Modifier
-                .fillMaxWidth(0.78f)
+                .fillMaxWidth(0.70f)
                 .aspectRatio(1f)
-                .clip(RoundedCornerShape(28.dp))
+                .clip(RoundedCornerShape(24.dp))
                 .background(Color(0xFF160A0F)),
             contentAlignment = Alignment.Center
         ) {
@@ -141,21 +156,9 @@ internal fun SharinganPlayerScreen(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
                 )
+            } else {
+                Text("♫", color = SharinganMuted, fontSize = 48.sp)
             }
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Brush.radialGradient(listOf(Color(0x66000000), Color(0xCC050305))))
-            )
-            SharinganEye(
-                modifier = Modifier
-                    .fillMaxWidth(0.74f)
-                    .graphicsLayer {
-                        scaleX = 0.98f
-                        scaleY = eyeOpenFraction
-                        alpha = eyeFade
-                    }
-            )
         }
         Spacer(Modifier.weight(0.45f))
 
@@ -207,10 +210,8 @@ internal fun SharinganPlayerScreen(
                 modifier = Modifier
                     .padding(horizontal = 20.dp)
                     .size(72.dp)
-                    .clip(CircleShape)
-                    .background(SharinganRed)
             ) {
-                Text(if (isPlaying) "Ⅱ" else "▶", color = Color.White, fontSize = 28.sp, textAlign = TextAlign.Center)
+                Text(if (isPlaying) "Ⅱ" else "▶", color = SharinganRed, fontSize = 30.sp, textAlign = TextAlign.Center)
             }
             IconButton(onClick = onSkipNext, modifier = Modifier.size(54.dp)) {
                 Text("▶Ⅱ", color = Color.White, fontSize = 19.sp)
@@ -224,6 +225,7 @@ internal fun SharinganPlayerScreen(
             letterSpacing = 2.sp
         )
         Spacer(Modifier.height(12.dp))
+        }
     }
 }
 
