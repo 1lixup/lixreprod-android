@@ -105,9 +105,10 @@ internal fun SharinganPlayerScreen(
                 .fillMaxWidth(0.92f)
                 .aspectRatio(1f)
                 .graphicsLayer {
-                    alpha = 0.20f
+                    // The three-tomoe eye stays behind the whole player, never on the album cover.
+                    alpha = 0.16f * eyeFade
                     scaleX = 1.08f
-                    scaleY = 1.08f
+                    scaleY = 0.72f + (0.36f * eyeOpenFraction)
                 }
         )
         Column(
@@ -203,7 +204,7 @@ internal fun SharinganPlayerScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onSkipPrevious, modifier = Modifier.size(54.dp)) {
-                Text("Ⅱ◀", color = Color.White, fontSize = 19.sp)
+                Text("Ⅱ◀", color = SharinganMuted, fontSize = 19.sp)
             }
             IconButton(
                 onClick = onPlayPause,
@@ -214,7 +215,7 @@ internal fun SharinganPlayerScreen(
                 Text(if (isPlaying) "Ⅱ" else "▶", color = SharinganRed, fontSize = 30.sp, textAlign = TextAlign.Center)
             }
             IconButton(onClick = onSkipNext, modifier = Modifier.size(54.dp)) {
-                Text("▶Ⅱ", color = Color.White, fontSize = 19.sp)
+                Text("▶Ⅱ", color = SharinganMuted, fontSize = 19.sp)
             }
         }
         Spacer(Modifier.height(18.dp))
