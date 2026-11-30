@@ -69,8 +69,21 @@ internal fun SharinganPlayerScreen(
     onSeek: (Float) -> Unit,
     onBack: () -> Unit,
     onLyricsClick: () -> Unit,
+    backgroundUri: String?,
+    backgroundStyle: String,
+    accent: String,
     modifier: Modifier = Modifier
 ) {
+    val accentColor = when (accent) {
+        "VIOLET" -> Color(0xFF9B72D0)
+        "CRIMSON" -> Color(0xFFE04B62)
+        else -> SharinganRed
+    }
+    val backdropColors = when (backgroundStyle) {
+        "NIGHT" -> listOf(Color(0xFF080B18), Color(0xFF090811), Color(0xFF03040A))
+        "EMBER" -> listOf(Color(0xFF2B0B0A), Color(0xFF100609), Color(0xFF050406))
+        else -> listOf(Color(0xFF19070D), SharinganBlack, Color(0xFF050406))
+    }
     // Reveal the iris vertically like an eye opening; keep the effect brief and subtle.
     var eyeOpened by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { eyeOpened = true }
@@ -93,13 +106,18 @@ internal fun SharinganPlayerScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(Color(0xFF19070D), SharinganBlack, Color(0xFF050406))
-                )
-            ),
+            .background(Brush.verticalGradient(colors = backdropColors)),
         contentAlignment = Alignment.Center
     ) {
+        if (backgroundUri != null) {
+            AsyncImage(
+                model = backgroundUri,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.68f)))
+        }
         SharinganEye(
             modifier = Modifier
                 .fillMaxWidth(0.92f)
@@ -187,8 +205,8 @@ internal fun SharinganPlayerScreen(
             onValueChange = onSeek,
             modifier = Modifier.fillMaxWidth(),
             colors = SliderDefaults.colors(
-                thumbColor = SharinganRed,
-                activeTrackColor = SharinganRed,
+                thumbColor = accentColor,
+                activeTrackColor = accentColor,
                 inactiveTrackColor = Color(0xFF48202B)
             )
         )
@@ -212,7 +230,7 @@ internal fun SharinganPlayerScreen(
                     .padding(horizontal = 20.dp)
                     .size(72.dp)
             ) {
-                Text(if (isPlaying) "Ⅱ" else "▶", color = SharinganRed, fontSize = 30.sp, textAlign = TextAlign.Center)
+                Text(if (isPlaying) "Ⅱ" else "▶", color = accentColor, fontSize = 30.sp, textAlign = TextAlign.Center)
             }
             IconButton(onClick = onSkipNext, modifier = Modifier.size(54.dp)) {
                 Text("▶Ⅱ", color = SharinganMuted, fontSize = 19.sp)
