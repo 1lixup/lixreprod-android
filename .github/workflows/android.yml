@@ -9,6 +9,11 @@ on:
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
+# Prevent multiple builds of the same PR from piling up.
+concurrency:
+  group: android-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -25,7 +30,7 @@ jobs:
 
       - name: Run Lint
         run: ./gradlew lint
-      
+
       - name: Upload lint results
         if: always()
         uses: actions/upload-artifact@v7
@@ -36,6 +41,7 @@ jobs:
 
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
     - uses: actions/checkout@v7
     - uses: actions/setup-java@v6
@@ -74,7 +80,6 @@ jobs:
             pixels = image.load()
             width, height = image.size
             cx, cy = (width - 1) / 2, (height - 1) / 2
-            # Keep the complete circular artwork; clean only the outside.
             circle_radius = min(width, height) * 0.46
             removed = 0
 
@@ -90,8 +95,6 @@ jobs:
                     peak = max(red, green, blue)
                     saturation = peak - min(red, green, blue)
 
-                    # Keep the purple/red outer glow, but remove black and
-                    # neutral gray background flecks that show in light mode.
                     if peak <= 24 or saturation <= 14:
                         pixels[x, y] = (red, green, blue, 0)
                         removed += 1
@@ -106,7 +109,7 @@ jobs:
     - name: Build with Gradle (GitHub flavor only)
       env:
         APPLE_MUSIC_FALLBACK_TOKEN: ${{ secrets.APPLE_MUSIC_FALLBACK_TOKEN }}
-      run: ./gradlew assembleGithubRelease assembleGithubDebug
+      run: ./gradlew assembleGithubRelease assembleGithubDebug --console=plain --info --stacktrace
 
     - name: Generate build info
       if: github.event_name == 'pull_request'
