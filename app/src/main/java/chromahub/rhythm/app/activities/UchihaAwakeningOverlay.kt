@@ -1,6 +1,6 @@
 /*
  * Lixreprod — Uchiha Awakening intro
- * The intro is intentionally self-contained so the existing player UI stays unchanged.
+ * A smooth anime-inspired eye opening reveals the classic three-tomoe Sharingan.
  */
 package chromahub.rhythm.app.activities
 
@@ -18,39 +18,41 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import chromahub.rhythm.app.R
 import kotlinx.coroutines.delay
-import kotlin.math.cos
-import kotlin.math.sin
+import kotlin.math.max
 
 @Composable
 internal fun UchihaAwakeningOverlay(onFinished: () -> Unit) {
     val context = LocalContext.current
-    val eyeScale = remember { Animatable(0.72f) }
-    val eyeAlpha = remember { Animatable(0f) }
+    val eyeOpening = remember { Animatable(0.025f) }
+    val irisScale = remember { Animatable(0.82f) }
+    val eyeAlpha = remember { Animatable(1f) }
 
     LaunchedEffect(Unit) {
+        // Begin with the eye almost closed, then reveal the Sharingan in one fluid motion.
+        delay(180)
+        eyeOpening.animateTo(1f, tween(1050, easing = FastOutSlowInEasing))
+        irisScale.animateTo(1f, tween(520, easing = FastOutSlowInEasing))
         try {
             MediaPlayer.create(context, R.raw.sharingan_activation)?.let { player ->
                 player.setOnCompletionListener { it.release() }
                 player.start()
             }
         } catch (_: Exception) {
-            // The intro must never prevent the player from opening if audio playback fails.
+            // Audio is optional; never block app startup.
         }
-        eyeAlpha.animateTo(1f, tween(450, easing = FastOutSlowInEasing))
-        eyeScale.animateTo(1f, tween(850, easing = FastOutSlowInEasing))
-        delay(1450)
-        eyeAlpha.animateTo(0f, tween(350))
+        delay(1050)
+        eyeAlpha.animateTo(0f, tween(420, easing = FastOutSlowInEasing))
         onFinished()
     }
 
@@ -69,68 +71,97 @@ internal fun UchihaAwakeningOverlay(onFinished: () -> Unit) {
         ) {
             Canvas(
                 modifier = Modifier
-                    .fillMaxSize(0.72f)
-                    .scale(eyeScale.value)
+                    .fillMaxSize(0.86f)
                     .alpha(eyeAlpha.value)
             ) {
                 val cx = size.width / 2f
                 val cy = size.height / 2f
-                val radius = size.minDimension * 0.34f
-                val center = Offset(cx, cy)
-                val red = Color(0xFFB50924)
+                val eyeWidth = size.width * 0.46f
+                val eyeHeight = size.height * 0.245f * max(eyeOpening.value, 0.025f)
+                val eye = Path().apply {
+                    moveTo(cx - eyeWidth, cy)
+                    cubicTo(
+                        cx - eyeWidth * 0.48f, cy - eyeHeight * 1.22f,
+                        cx + eyeWidth * 0.48f, cy - eyeHeight * 1.22f,
+                        cx + eyeWidth, cy
+                    )
+                    cubicTo(
+                        cx + eyeWidth * 0.48f, cy + eyeHeight * 1.05f,
+                        cx - eyeWidth * 0.48f, cy + eyeHeight * 1.05f,
+                        cx - eyeWidth, cy
+                    )
+                    close()
+                }
 
-                // Red iris with a dark outer rim and a clean black pupil.
-                drawCircle(Color(0xFF18060D), radius * 1.16f, center)
-                drawCircle(
-                    brush = androidx.compose.ui.graphics.Brush.radialGradient(
-                        colors = listOf(Color(0xFFFA334D), Color(0xFF8D061E), Color(0xFF26030D)),
-                        center = center,
-                        radius = radius * 1.2f
-                    ),
-                    radius = radius,
-                    center = center
-                )
-                drawCircle(
-                    Color(0xFF16050A),
-                    radius * 0.78f,
-                    center,
-                    style = Stroke(width = radius * 0.045f)
+                // A narrow anime-style eye outline grows vertically as the eyelids open.
+                drawPath(
+                    path = eye,
+                    color = Color(0xFF3A1018),
+                    style = Stroke(width = size.minDimension * 0.012f)
                 )
 
-                // Three real comma-shaped tomoe, not dots, rotated evenly around the pupil.
-                for (i in 0 until 3) {
-                    rotate(degrees = i * 120f, pivot = center) {
+                clipPath(eye) {
+                    val radius = size.minDimension * 0.205f * irisScale.value
+                    val center = Offset(cx, cy)
+                    drawRect(Color(0xFF080407))
+                    drawCircle(Color(0xFF17050B), radius * 1.12f, center)
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(
+                                Color(0xFFFF5263),
+                                Color(0xFFD10B2B),
+                                Color(0xFF760016),
+                                Color(0xFF26030C)
+                            ),
+                            center = center,
+                            radius = radius * 1.2f
+                        ),
+                        radius = radius,
+                        center = center
+                    )
+                    drawCircle(
+                        Color(0xFF25040C),
+                        radius * 0.78f,
+                        center,
+                        style = Stroke(width = radius * 0.045f)
+                    )
+
+                    // Three classic comma-shaped tomoe, evenly spaced around the pupil.
+                    for (i in 0 until 3) {
+                        val angle = i * 120f
                         val tomoe = Path().apply {
-                            moveTo(cx - radius * 0.09f, cy - radius * 0.27f)
-                            cubicTo(
-                                cx - radius * 0.25f, cy - radius * 0.48f,
-                                cx - radius * 0.55f, cy - radius * 0.45f,
-                                cx - radius * 0.49f, cy - radius * 0.24f
-                            )
-                            cubicTo(
-                                cx - radius * 0.45f, cy - radius * 0.08f,
-                                cx - radius * 0.25f, cy - radius * 0.08f,
-                                cx - radius * 0.17f, cy - radius * 0.20f
-                            )
-                            cubicTo(
-                                cx - radius * 0.12f, cy - radius * 0.27f,
-                                cx - radius * 0.16f, cy - radius * 0.30f,
-                                cx - radius * 0.09f, cy - radius * 0.27f
-                            )
+                            val radians = Math.toRadians(angle.toDouble())
+                            val c = kotlin.math.cos(radians).toFloat()
+                            val s = kotlin.math.sin(radians).toFloat()
+                            fun point(x: Float, y: Float) =
+                                Offset(cx + x * c - y * s, cy + x * s + y * c)
+
+                            val p0 = point(-radius * 0.08f, -radius * 0.27f)
+                            moveTo(p0.x, p0.y)
+                            val p1 = point(-radius * 0.25f, -radius * 0.48f)
+                            val p2 = point(-radius * 0.55f, -radius * 0.45f)
+                            val p3 = point(-radius * 0.49f, -radius * 0.24f)
+                            cubicTo(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y)
+                            val p4 = point(-radius * 0.45f, -radius * 0.08f)
+                            val p5 = point(-radius * 0.25f, -radius * 0.08f)
+                            val p6 = point(-radius * 0.17f, -radius * 0.20f)
+                            cubicTo(p4.x, p4.y, p5.x, p5.y, p6.x, p6.y)
+                            val p7 = point(-radius * 0.12f, -radius * 0.27f)
+                            cubicTo(p7.x, p7.y, p0.x, p0.y, p0.x, p0.y)
                             close()
                         }
                         drawPath(path = tomoe, color = Color(0xFF100309))
                     }
-                }
 
-                drawCircle(Color.Black, radius * 0.30f, center)
-                drawCircle(Color(0xFF050407), radius * 0.12f, center)
-                drawCircle(
-                    Color(0xFFFF6677).copy(alpha = 0.55f),
-                    radius * 1.08f,
-                    center,
-                    style = Stroke(width = radius * 0.018f)
-                )
+                    drawCircle(Color.Black, radius * 0.30f, center)
+                    drawCircle(Color(0xFF050407), radius * 0.12f, center)
+                    drawCircle(
+                        Color(0xFFFF9AA5).copy(alpha = 0.45f),
+                        radius * 1.06f,
+                        center,
+                        style = Stroke(width = radius * 0.018f)
+                    )
+                }
             }
         }
     }
