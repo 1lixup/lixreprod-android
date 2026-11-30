@@ -57,12 +57,12 @@ jobs:
           touch ./private.properties
         fi
 
-    - name: Remove black background from Sharingan icons
+    - name: Clean black pixels outside the Sharingan circle
       run: |
         python3 -m pip install --quiet pillow
         python3 - <<'PY'
         from PIL import Image
-        from collections import deque
+        import math
 
         paths = [
             "app/src/main/res/drawable-nodpi/lixreprod_icon.png",
@@ -73,35 +73,34 @@ jobs:
             image = Image.open(path).convert("RGBA")
             pixels = image.load()
             width, height = image.size
-            visited = bytearray(width * height)
-            queue = deque()
+            cx, cy = (width - 1) / 2, (height - 1) / 2
+            # Keep the complete circular artwork; clean only the outside.
+            circle_radius = min(width, height) * 0.46
+            removed = 0
 
-            # Remove only near-black pixels connected to the outer edges.
-            # This preserves intentional dark details inside the Sharingan.
-            for x in range(width):
-                queue.append((x, 0))
-                queue.append((x, height - 1))
             for y in range(height):
-                queue.append((0, y))
-                queue.append((width - 1, y))
+                for x in range(width):
+                    if math.hypot(x - cx, y - cy) <= circle_radius:
+                        continue
 
-            while queue:
-                x, y = queue.popleft()
-                index = y * width + x
-                if visited[index]:
-                    continue
-                visited[index] = 1
-                red, green, blue, alpha = pixels[x, y]
-                if max(red, green, blue) > 22:
-                    continue
-                pixels[x, y] = (red, green, blue, 0)
-                if x > 0: queue.append((x - 1, y))
-                if x + 1 < width: queue.append((x + 1, y))
-                if y > 0: queue.append((x, y - 1))
-                if y + 1 < height: queue.append((x, y + 1))
+                    red, green, blue, alpha = pixels[x, y]
+                    if alpha == 0:
+                        continue
+
+                    peak = max(red, green, blue)
+                    saturation = peak - min(red, green, blue)
+
+                    # Keep the purple/red outer glow, but remove black and
+                    # neutral gray background flecks that show in light mode.
+                    if peak <= 24 or saturation <= 14:
+                        pixels[x, y] = (red, green, blue, 0)
+                        removed += 1
+                    else:
+                        glow_alpha = min(255, max(0, int((peak - 18) * 4.5)))
+                        pixels[x, y] = (red, green, blue, min(alpha, glow_alpha))
 
             image.save(path)
-            print(f"Transparent Sharingan background generated: {path} ({width}x{height})")
+            print(f"Cleaned {removed} dark background pixels outside circle: {path} ({width}x{height})")
         PY
 
     - name: Build with Gradle (GitHub flavor only)
