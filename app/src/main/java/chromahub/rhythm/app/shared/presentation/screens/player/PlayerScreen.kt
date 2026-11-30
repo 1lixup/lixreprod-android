@@ -246,7 +246,7 @@ fun PlayerScreen(
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
-        if (playerThemeId != "MATERIAL") {
+        if (playerThemeId != "MATERIAL" && playerThemeId != "SHARINGAN") {
         val haptic = LocalHapticFeedback.current
         val useHoursFormat by appSettings.useHoursInTimeFormat.collectAsState()
         val showRemainingTime by appSettings.showRemainingTime.collectAsState()
@@ -854,6 +854,19 @@ fun PlayerScreen(
                 haptic = haptic
             )
         }
+    } else if (playerThemeId == "SHARINGAN") {
+        SharinganPlayerScreen(
+            song = song,
+            isPlaying = isPlaying,
+            progress = progress,
+            onPlayPause = onPlayPause,
+            onSkipNext = onSkipNext,
+            onSkipPrevious = onSkipPrevious,
+            onSeek = onSeek,
+            onBack = onBack,
+            onLyricsClick = { showFullScreenLyrics = true },
+            modifier = modifier
+        )
     } else {
         MaterialPlayerScreen(
             song = song,
