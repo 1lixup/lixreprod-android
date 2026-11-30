@@ -21,7 +21,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -76,6 +78,8 @@ internal fun UchihaAwakeningOverlay(onFinished: () -> Unit) {
                 val radius = size.minDimension * 0.34f
                 val center = Offset(cx, cy)
                 val red = Color(0xFFB50924)
+
+                // Red iris with a dark outer rim and a clean black pupil.
                 drawCircle(Color(0xFF18060D), radius * 1.16f, center)
                 drawCircle(
                     brush = androidx.compose.ui.graphics.Brush.radialGradient(
@@ -86,18 +90,41 @@ internal fun UchihaAwakeningOverlay(onFinished: () -> Unit) {
                     radius = radius,
                     center = center
                 )
-                drawCircle(Color(0xFF16050A), radius * 0.78f, center, style = Stroke(width = radius * 0.045f))
+                drawCircle(
+                    Color(0xFF16050A),
+                    radius * 0.78f,
+                    center,
+                    style = Stroke(width = radius * 0.045f)
+                )
+
+                // Three real comma-shaped tomoe, not dots, rotated evenly around the pupil.
+                for (i in 0 until 3) {
+                    rotate(degrees = i * 120f, pivot = center) {
+                        val tomoe = Path().apply {
+                            moveTo(cx - radius * 0.09f, cy - radius * 0.27f)
+                            cubicTo(
+                                cx - radius * 0.25f, cy - radius * 0.48f,
+                                cx - radius * 0.55f, cy - radius * 0.45f,
+                                cx - radius * 0.49f, cy - radius * 0.24f
+                            )
+                            cubicTo(
+                                cx - radius * 0.45f, cy - radius * 0.08f,
+                                cx - radius * 0.25f, cy - radius * 0.08f,
+                                cx - radius * 0.17f, cy - radius * 0.20f
+                            )
+                            cubicTo(
+                                cx - radius * 0.12f, cy - radius * 0.27f,
+                                cx - radius * 0.16f, cy - radius * 0.30f,
+                                cx - radius * 0.09f, cy - radius * 0.27f
+                            )
+                            close()
+                        }
+                        drawPath(path = tomoe, color = Color(0xFF100309))
+                    }
+                }
+
                 drawCircle(Color.Black, radius * 0.30f, center)
                 drawCircle(Color(0xFF050407), radius * 0.12f, center)
-                // Three tomoe surrounding the pupil, the recognizable Sharingan motif.
-                for (i in 0 until 3) {
-                    val angle = Math.toRadians((i * 120.0) - 90.0)
-                    val orbit = radius * 0.57f
-                    val x = cx + cos(angle).toFloat() * orbit
-                    val y = cy + sin(angle).toFloat() * orbit
-                    drawCircle(Color(0xFF16040A), radius * 0.105f, Offset(x, y))
-                    drawCircle(red, radius * 0.052f, Offset(x, y - radius * 0.035f))
-                }
                 drawCircle(
                     Color(0xFFFF6677).copy(alpha = 0.55f),
                     radius * 1.08f,
