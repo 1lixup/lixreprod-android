@@ -756,7 +756,7 @@ fun OnboardingScreen(
                         modifier = Modifier.align(Alignment.CenterStart)
                     ) {
                         Image(
-                            painter = painterResource(id = R.drawable.rhythm_splash_logo),
+                            painter = painterResource(id = R.drawable.lixreprod_icon),
                             contentDescription = null,
                             modifier = Modifier.size(32.dp)
                         )
@@ -4628,7 +4628,7 @@ fun EnhancedFullTourPromptContent(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)
                 ) {
                     Image(
-                        painter = painterResource(id = R.drawable.rhythm_splash_logo),
+                        painter = painterResource(id = R.drawable.lixreprod_icon),
                         contentDescription = context.getString(R.string.updates_rhythm_logo_cd),
                         modifier = Modifier.size(64.dp)
                     )
@@ -4784,7 +4784,7 @@ fun EnhancedFullTourPromptContent(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.rhythm_splash_logo),
+                    painter = painterResource(id = R.drawable.lixreprod_icon),
                     contentDescription = context.getString(R.string.updates_rhythm_logo_cd),
                     modifier = Modifier.size(80.dp)
                 )
@@ -9447,7 +9447,7 @@ private fun AppModeChoiceHeader(
     Layout(
         content = {
             Image(
-                painter = painterResource(id = R.drawable.rhythm_splash_logo),
+                painter = painterResource(id = R.drawable.lixreprod_icon),
                 contentDescription = stringResource(R.string.updates_rhythm_logo_cd),
                 modifier = Modifier.size(logoSize)
             )
