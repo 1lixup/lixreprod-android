@@ -42,7 +42,7 @@ android {
         val overrideVersionCode = project.findProperty("versionCodeOverride")?.toString()?.toIntOrNull()
         val overrideVersionName = project.findProperty("versionNameOverride")?.toString()
         versionCode = overrideVersionCode ?: 575091389
-        versionName = overrideVersionName ?: "5.7.509.1389 Beta"
+        versionName = overrideVersionName ?: "5.7.509.1389"
 
         val overrideReleaseDate = project.findProperty("releaseDateOverride")?.toString()
         buildConfigField("String", "RELEASE_DATE", "\"${overrideReleaseDate ?: "2026-11-28"}\"")
@@ -231,7 +231,7 @@ androidComponents {
                 ?: ""
 
             output.outputFileName.set(
-                "Rhythm-${android.defaultConfig.versionName}-${variant.name}${abiSuffix}.apk"
+                "Lixreprod-${android.defaultConfig.versionName}-${variant.name}${abiSuffix}.apk"
             )
         }
     }
