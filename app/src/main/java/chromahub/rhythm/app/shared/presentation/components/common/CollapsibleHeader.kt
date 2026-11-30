@@ -213,7 +213,7 @@ fun CollapsibleHeaderScreen(
                             
                             if (shouldShowIcon) {
                                 androidx.compose.foundation.Image(
-                                    painter = androidx.compose.ui.res.painterResource(id = chromahub.rhythm.app.R.drawable.rhythm_splash_logo),
+                                    painter = androidx.compose.ui.res.painterResource(id = chromahub.rhythm.app.R.drawable.lixreprod_icon),
                                     contentDescription = stringResource(R.string.collapsibleheader_app_icon),
                                     modifier = Modifier.size((48 + (36 - 28) * (1 - collapsedFraction)).dp)
                                 )
