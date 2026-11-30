@@ -194,6 +194,9 @@ class AppSettings private constructor(context: Context) {
         
         // Player Theme Settings
         private const val KEY_PLAYER_THEME_ID = "player_theme_id" // ID of the selected player theme (default, compact, large, minimal)
+        private const val KEY_SHARINGAN_BACKGROUND_URI = "sharingan_background_uri"
+        private const val KEY_SHARINGAN_BACKGROUND_STYLE = "sharingan_background_style"
+        private const val KEY_SHARINGAN_ACCENT = "sharingan_accent"
         private const val KEY_MINI_PLAYER_THEME_ID = "miniplayer_theme_id"
         private const val KEY_USE_EXPERIMENTAL_PLAYER_UI = "use_experimental_player_ui"
         private const val KEY_ENABLE_ALBUM_EDITING = "enable_album_editing"
@@ -949,6 +952,15 @@ class AppSettings private constructor(context: Context) {
     // Player Theme Settings
     private val _playerThemeId = MutableStateFlow(prefs.getString(KEY_PLAYER_THEME_ID, "EXPRESSIVE") ?: "EXPRESSIVE")
     val playerThemeId: StateFlow<String> = _playerThemeId.asStateFlow()
+
+    private val _sharinganBackgroundUri = MutableStateFlow(prefs.getString(KEY_SHARINGAN_BACKGROUND_URI, null))
+    val sharinganBackgroundUri: StateFlow<String?> = _sharinganBackgroundUri.asStateFlow()
+
+    private val _sharinganBackgroundStyle = MutableStateFlow(prefs.getString(KEY_SHARINGAN_BACKGROUND_STYLE, "DEFAULT") ?: "DEFAULT")
+    val sharinganBackgroundStyle: StateFlow<String> = _sharinganBackgroundStyle.asStateFlow()
+
+    private val _sharinganAccent = MutableStateFlow(prefs.getString(KEY_SHARINGAN_ACCENT, "RED") ?: "RED")
+    val sharinganAccent: StateFlow<String> = _sharinganAccent.asStateFlow()
     
     private val _miniPlayerThemeId = MutableStateFlow(prefs.getString(KEY_MINI_PLAYER_THEME_ID, "EXPRESSIVE") ?: "EXPRESSIVE")
     val miniPlayerThemeId: StateFlow<String> = _miniPlayerThemeId.asStateFlow()
@@ -2766,6 +2778,21 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
     fun setPlayerThemeId(themeId: String) {
         prefs.edit { putString(KEY_PLAYER_THEME_ID, themeId) }
         _playerThemeId.value = themeId
+    }
+
+    fun setSharinganBackgroundUri(uri: String?) {
+        prefs.edit { putString(KEY_SHARINGAN_BACKGROUND_URI, uri) }
+        _sharinganBackgroundUri.value = uri
+    }
+
+    fun setSharinganBackgroundStyle(style: String) {
+        prefs.edit { putString(KEY_SHARINGAN_BACKGROUND_STYLE, style) }
+        _sharinganBackgroundStyle.value = style
+    }
+
+    fun setSharinganAccent(accent: String) {
+        prefs.edit { putString(KEY_SHARINGAN_ACCENT, accent) }
+        _sharinganAccent.value = accent
     }
     
     fun setMiniPlayerThemeId(themeId: String) {
