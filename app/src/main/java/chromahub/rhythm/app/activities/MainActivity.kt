@@ -236,8 +236,7 @@ class MainActivity : AppCompatActivity() {
                 customFont = customFont,
                 fontSource = fontSource,
                 customFontPath = customFontPath,
-                colorSource = colorSource,
-                extractedAlbumColorsJson = extractedAlbumColors,
+                colorSource = colorSource,                extractedAlbumColorsJson = extractedAlbumColors,
                 expressiveColors = expressiveColors,
                 themeIntensity = themeIntensity
             ) {
@@ -328,7 +327,7 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
 
-                    // Show the initialization loader until the music library is ready.
+                    // Keep the player visible while the music library initializes in the background.
                     val isInitialized by musicViewModel.isInitialized.collectAsState()
                     LaunchedEffect(isInitialized) {
                         if (isInitialized) {
@@ -343,9 +342,13 @@ class MainActivity : AppCompatActivity() {
                         streamingMusicViewModel.getSourceTypeName(streamingCurrentService)
                     }
 
+                    var showUchihaAwakening by rememberSaveable { mutableStateOf(true) }
                     Box(modifier = Modifier.fillMaxSize()) {
+                        if (showUchihaAwakening) {
+                            UchihaAwakeningOverlay(onFinished = { showUchihaAwakening = false })
+                        }
                         AnimatedVisibility(
-                            visible = isInitialized,
+                            visible = true,
                             enter = fadeIn(animationSpec = tween(1000, easing = androidx.compose.animation.core.EaseOutCubic)) + 
                                    scaleIn(initialScale = 0.92f, animationSpec = tween(1000, easing = androidx.compose.animation.core.EaseOutCubic)),
                         ) {
@@ -371,99 +374,6 @@ class MainActivity : AppCompatActivity() {
                             )
                         }
                         
-                        AnimatedVisibility(
-                            visible = !isInitialized,
-                            exit = fadeOut(animationSpec = tween(600, easing = androidx.compose.animation.core.EaseInCubic))
-                        ) {
-                            Box(modifier = Modifier.fillMaxSize()) {
-
-                                Row(
-                                    modifier = Modifier.align(Alignment.Center),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                                ) {
-                                    InitializationLoader(modifier = Modifier.size(64.dp))
-
-                                    Text(
-                                        text = stringResource(R.string.mainactivity_preparing),
-                                        style = MaterialTheme.typography.headlineMedium.copy(
-                                            fontWeight = FontWeight.Medium
-                                        ),
-                                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.8f)
-                                    )
-                                }
-
-                                // App logo, name and tagline at the bottom (matches splash branding)
-                                Column(
-                                    modifier = Modifier
-                                        .align(Alignment.BottomCenter)
-                                        .padding(bottom = 96.dp),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                    ) {
-                                        Image(
-                                            painter = painterResource(id = R.drawable.ic_launcher_foreground_png),
-                                            contentDescription = stringResource(R.string.cd_rhythm_logo),
-                                            modifier = Modifier.size(56.dp)
-                                        )
-                                        Text(
-                                            text = stringResource(
-                                                if (appMode == "STREAMING") R.string.streaming_integration_title else R.string.common_rhythm
-                                            ),
-                                            style = MaterialTheme.typography.headlineSmall,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
-
-                                    Text(
-                                        text = stringResource(R.string.splash_tagline),
-                                        style = MaterialTheme.typography.titleMedium,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
-                                    )
-
-                                    val preparingScanText = remember(isStreamingMode, scanProgress, streamingSyncProgress, streamingServiceName) {
-                                         if (isStreamingMode) {
-                                             when (streamingSyncProgress.stage) {
-                                                 StreamingSyncStage.Syncing -> {
-                                                     if (streamingSyncProgress.total > 0) {
-                                                         "Syncing $streamingServiceName: ${streamingSyncProgress.current} / ${streamingSyncProgress.total}"
-                                                     } else if (streamingSyncProgress.songsCount > 0) {
-                                                         "Syncing $streamingServiceName: ${streamingSyncProgress.songsCount} tracks"
-                                                     } else {
-                                                         "Connecting to $streamingServiceName…"
-                                                     }
-                                                 }
-                                                 StreamingSyncStage.Error -> "Sync error"
-                                                 StreamingSyncStage.Complete, StreamingSyncStage.Idle -> null
-                                             }
-                                         } else {
-                                             when (scanProgress.stage) {
-                                                 is ScanPhase.Songs -> if (scanProgress.total > 0) "Scanning media: ${scanProgress.current} / ${scanProgress.total}" else "Scanning media…"
-                                                 is ScanPhase.Incremental -> if (scanProgress.total > 0) "Checking new files: ${scanProgress.current} / ${scanProgress.total}" else "Checking for new music…"
-                                                 is ScanPhase.SavingDb -> "Saving database…"
-                                                 is ScanPhase.Error -> "Scan error"
-                                                 is ScanPhase.PermissionDenied -> "Permission required"
-                                                 is ScanPhase.Complete, is ScanPhase.Idle -> null
-                                             }
-                                         }
-                                     }
-
-                                    if (!preparingScanText.isNullOrBlank()) {
-                                        Text(
-                                            text = preparingScanText,
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
                         // Beta Program Popup
                         BetaProgramPopup(
                             showDialog = showBetaPopup,
@@ -503,8 +413,7 @@ class MainActivity : AppCompatActivity() {
                                 swipeOffsetX.snapTo(0f)
                                 swipeOffsetY.snapTo(0f)
                                 exitTransition = fadeOut(animationSpec = tween(300)) + slideOutVertically(targetOffsetY = { -it })
-                            }
-                        }
+                            }                        }
 
                         var isScanBubbleDismissedManually by remember { mutableStateOf(false) }
 
@@ -754,7 +663,6 @@ class MainActivity : AppCompatActivity() {
                                             indicatorColor = MaterialTheme.colorScheme.onPrimaryContainer
                                         )
                                     }
-
                                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                         Text(
                                             text = scanLabelText,
@@ -1003,8 +911,7 @@ class MainActivity : AppCompatActivity() {
                     is IllegalArgumentException -> "Invalid audio file format"
                     else -> "Error playing audio file: ${e.message}"
                 }
-                Toast.makeText(applicationContext, errorMessage, Toast.LENGTH_SHORT).show()
-            }
+                Toast.makeText(applicationContext, errorMessage, Toast.LENGTH_SHORT).show()            }
         }
         
         // Track the job for cleanup
