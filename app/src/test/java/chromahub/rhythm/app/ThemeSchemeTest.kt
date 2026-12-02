@@ -44,7 +44,11 @@ class ThemeSchemeTest {
 
         val darkCrimsonStandard = getCustomColorScheme("Crimson", darkTheme = true, themeIntensity = "STANDARD")
         val darkCrimsonVivid = getCustomColorScheme("Crimson", darkTheme = true, themeIntensity = "VIVID")
-        assertNotEquals(darkCrimsonStandard.primaryContainer.toArgb(), darkCrimsonVivid.primaryContainer.toArgb())
+        // Sharingan is a fixed brand palette: intensity and album artwork cannot recolor it.
+        assertEquals(darkCrimsonStandard.primary.toArgb(), darkCrimsonVivid.primary.toArgb())
+        assertEquals(0xFFE00035.toInt(), darkCrimsonStandard.primary.toArgb())
+        assertEquals(0xFF050505.toInt(), darkCrimsonStandard.background.toArgb())
+        assertEquals(0xFF080808.toInt(), darkCrimsonStandard.surface.toArgb())
     }
 
     @Test
