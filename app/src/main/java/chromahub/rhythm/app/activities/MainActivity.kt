@@ -217,6 +217,7 @@ class MainActivity : AppCompatActivity() {
             val expressiveColors by appSettings.expressiveColors.collectAsState()
             val themeIntensity by appSettings.themeIntensity.collectAsState()
             val appMode by appSettings.appMode.collectAsState()
+            val sharinganFuturistaEnabled by appSettings.sharinganFuturistaEnabled.collectAsState()
             
             // Determine the theme based on settings
             val isDarkTheme = if (useSystemTheme) {
@@ -228,11 +229,11 @@ class MainActivity : AppCompatActivity() {
             }
             
             RhythmTheme(
-                darkTheme = isDarkTheme,
-                amoledTheme = amoledTheme && isDarkTheme,
+                darkTheme = isDarkTheme || sharinganFuturistaEnabled,
+                amoledTheme = (amoledTheme || sharinganFuturistaEnabled) && (isDarkTheme || sharinganFuturistaEnabled),
                 // Use dynamic colors (Monet) when system theme is enabled
                 dynamicColor = useDynamicColors && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
-                customColorScheme = customColorScheme,
+                customColorScheme = if (sharinganFuturistaEnabled) "Crimson" else customColorScheme,
                 customFont = customFont,
                 fontSource = fontSource,
                 customFontPath = customFontPath,
