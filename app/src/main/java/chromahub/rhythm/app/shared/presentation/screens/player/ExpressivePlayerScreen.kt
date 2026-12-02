@@ -355,6 +355,8 @@ fun ExpressivePlayerScreen(
     val playerLyricsAlignment by appSettings.playerLyricsAlignment.collectAsState()
     val keepScreenOnLyrics by appSettings.keepScreenOnLyrics.collectAsState()
     val themeIntensity by appSettings.themeIntensity.collectAsState()
+    val customColorScheme by appSettings.customColorScheme.collectAsState()
+    val isSharinganMode = customColorScheme.equals("Crimson", ignoreCase = true)
     val gesturePlayerSwipeTracks by appSettings.gesturePlayerSwipeTracks.collectAsState()
     val gestureArtworkDoubleTap by appSettings.gestureArtworkDoubleTap.collectAsState()
     val gestureArtworkSingleTap by appSettings.gestureArtworkSingleTap.collectAsState()
@@ -512,7 +514,8 @@ fun ExpressivePlayerScreen(
 
     val artworkValidation = rememberArtworkValidation(debouncedSong.value?.artworkUri, context)
     val hasValidArtwork = artworkValidation == true
-    val isBackdropEnabled = playerAmbientBackdropEnabled
+    // Sharingan keeps the player stage clean black; album-art ambient colors stay off.
+    val isBackdropEnabled = playerAmbientBackdropEnabled && !isSharinganMode
     val runDynamicBackdrop = isBackdropEnabled &&
         chromahub.rhythm.app.shared.presentation.components.player.FullPlayerRuntimePolicy.shouldRunAmbientEffects(
             backdropEnabled = isBackdropEnabled,

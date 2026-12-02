@@ -319,8 +319,10 @@ fun MaterialPlayerScreen(
     val scope = rememberCoroutineScope()
     val isDarkTheme = isSystemInDarkTheme()
     
-    // Use surfaceContainer as background color for player screen
-    val playerBackgroundColor = BottomSheetDefaults.ContainerColor
+    // Use a fixed black player stage in Sharingan mode; preserve the normal theme otherwise.
+    val customColorScheme by appSettings.customColorScheme.collectAsState()
+    val isSharinganMode = customColorScheme.equals("Crimson", ignoreCase = true)
+    val playerBackgroundColor = if (isSharinganMode) Color(0xFF050505) else BottomSheetDefaults.ContainerColor
 
     // Get AppSettings for volume control setting
     val appSettingsInstance = appSettings

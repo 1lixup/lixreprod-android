@@ -185,6 +185,8 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_FLOATING_NAVIGATION_BAR = "floating_navigation_bar"
         private const val KEY_USE_DYNAMIC_COLORS = "use_dynamic_colors"
         private const val KEY_CUSTOM_COLOR_SCHEME = "custom_color_scheme"
+        private const val KEY_SHARINGAN_PREVIOUS_COLOR_SCHEME = "sharingan_previous_color_scheme"
+        private const val KEY_SHARINGAN_PREVIOUS_COLOR_SOURCE = "sharingan_previous_color_source"
         private const val KEY_CUSTOM_FONT = "custom_font"
         private const val KEY_COLOR_SOURCE = "color_source" // ALBUM_ART, MONET, or CUSTOM
         private const val KEY_EXTRACTED_ALBUM_COLORS = "extracted_album_colors" // JSON string with color values
@@ -2730,6 +2732,41 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
     fun setCustomColorScheme(scheme: String) {
         prefs.edit { putString(KEY_CUSTOM_COLOR_SCHEME, scheme) }
         _customColorScheme.value = scheme
+    }
+
+    /**
+     * Enables the dedicated Sharingan appearance while preserving the user's
+     * previous color preset/source, then restores them when disabled.
+     */
+    fun setSharinganMode(enabled: Boolean) {
+        val currentlyEnabled = _customColorScheme.value.equals("Crimson", ignoreCase = true)
+        if (enabled == currentlyEnabled) return
+
+        if (enabled) {
+            val previousScheme = _customColorScheme.value.takeUnless {
+                it.equals("Crimson", ignoreCase = true)
+            } ?: "Default"
+            val previousSource = _colorSource.value
+            prefs.edit {
+                putString(KEY_SHARINGAN_PREVIOUS_COLOR_SCHEME, previousScheme)
+                putString(KEY_SHARINGAN_PREVIOUS_COLOR_SOURCE, previousSource)
+                putString(KEY_CUSTOM_COLOR_SCHEME, "Crimson")
+                putString(KEY_COLOR_SOURCE, "CUSTOM")
+            }
+            _customColorScheme.value = "Crimson"
+            _colorSource.value = "CUSTOM"
+        } else {
+            val previousScheme = prefs.getString(KEY_SHARINGAN_PREVIOUS_COLOR_SCHEME, "Default") ?: "Default"
+            val previousSource = prefs.getString(KEY_SHARINGAN_PREVIOUS_COLOR_SOURCE, "CUSTOM") ?: "CUSTOM"
+            prefs.edit {
+                putString(KEY_CUSTOM_COLOR_SCHEME, previousScheme)
+                putString(KEY_COLOR_SOURCE, previousSource)
+                remove(KEY_SHARINGAN_PREVIOUS_COLOR_SCHEME)
+                remove(KEY_SHARINGAN_PREVIOUS_COLOR_SOURCE)
+            }
+            _customColorScheme.value = previousScheme
+            _colorSource.value = previousSource
+        }
     }
     
     fun setCustomFont(font: String) {
