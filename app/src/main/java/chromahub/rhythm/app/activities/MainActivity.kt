@@ -232,7 +232,8 @@ class MainActivity : AppCompatActivity() {
                 darkTheme = isDarkTheme || sharinganFuturistaEnabled,
                 amoledTheme = (amoledTheme || sharinganFuturistaEnabled) && (isDarkTheme || sharinganFuturistaEnabled),
                 // Use dynamic colors (Monet) when system theme is enabled
-                dynamicColor = useDynamicColors && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
+                // Sharingan Futurista must use its fixed crimson palette instead of Android Monet colors.
+                dynamicColor = useDynamicColors && !sharinganFuturistaEnabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
                 customColorScheme = if (sharinganFuturistaEnabled) "Crimson" else customColorScheme,
                 customFont = customFont,
                 fontSource = fontSource,
