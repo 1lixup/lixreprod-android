@@ -40,6 +40,52 @@ import com.google.android.material.color.utilities.SchemeVibrant
 import com.google.android.material.color.utilities.SchemeExpressive
 import com.google.android.material.color.utilities.SchemeFruitSalad
 
+
+/**
+ * Fixed Lixreprod Sharingan palette.
+ * Artwork and Android Monet colors must never recolor the app controls.
+ */
+@SuppressLint("RestrictedApi")
+private fun getSharinganColorScheme(): ColorScheme {
+    return darkColorScheme(
+        primary = Color(0xFFE00035),
+        onPrimary = Color(0xFFFFFFFF),
+        primaryContainer = Color(0xFF650018),
+        onPrimaryContainer = Color(0xFFFFD9E1),
+        secondary = Color(0xFFB32645),
+        onSecondary = Color(0xFFFFFFFF),
+        secondaryContainer = Color(0xFF3D101C),
+        onSecondaryContainer = Color(0xFFFFD9E1),
+        tertiary = Color(0xFF8F233B),
+        onTertiary = Color(0xFFFFFFFF),
+        tertiaryContainer = Color(0xFF351018),
+        onTertiaryContainer = Color(0xFFFFD9E1),
+        background = Color(0xFF050505),
+        onBackground = Color(0xFFF5EDEF),
+        surface = Color(0xFF080808),
+        onSurface = Color(0xFFF5EDEF),
+        surfaceVariant = Color(0xFF191316),
+        onSurfaceVariant = Color(0xFFD7C2C8),
+        outline = Color(0xFF70404C),
+        outlineVariant = Color(0xFF39232A),
+        error = Color(0xFFFF6B6B),
+        onError = Color(0xFF330009),
+        errorContainer = Color(0xFF650018),
+        onErrorContainer = Color(0xFFFFD9E1),
+        inverseSurface = Color(0xFFF5EDEF),
+        inverseOnSurface = Color(0xFF1A1013),
+        inversePrimary = Color(0xFFB0002A)
+    ).copy(
+        surfaceDim = Color(0xFF050505),
+        surfaceBright = Color(0xFF211116),
+        surfaceContainerLowest = Color(0xFF050505),
+        surfaceContainerLow = Color(0xFF0B090A),
+        surfaceContainer = Color(0xFF100B0D),
+        surfaceContainerHigh = Color(0xFF171013),
+        surfaceContainerHighest = Color(0xFF201519)
+    )
+}
+
 private val DarkColorScheme: androidx.compose.material3.ColorScheme
     get() = getCustomColorScheme("Default", true)
 
@@ -129,6 +175,11 @@ fun getCustomColorScheme(
     darkTheme: Boolean,
     themeIntensity: String = "STANDARD"
 ): ColorScheme {
+    // Crimson is the fixed Sharingan identity, not a dynamic tonal palette.
+    if (schemeName.equals("Crimson", ignoreCase = true)) {
+        return getSharinganColorScheme()
+    }
+
     // Check if it's a custom hex color scheme first
     val customScheme = parseCustomColorScheme(schemeName, darkTheme, themeIntensity)
     if (customScheme != null) {
@@ -255,12 +306,15 @@ fun RhythmTheme(
 ) {
     val context = LocalContext.current
     
+    val isSharinganPalette = customColorScheme.equals("Crimson", ignoreCase = true)
     val colorScheme = remember(
         darkTheme, amoledTheme, dynamicColor, customColorScheme,
         colorSource, extractedAlbumColorsJson, expressiveColors, themeIntensity
     ) {
         val baseScheme = when {
-            // Album art colors take highest priority when available
+            // Sharingan is brand-locked: neither album art nor Monet may recolor app controls.
+            isSharinganPalette -> getSharinganColorScheme()
+            // Album art colors remain available for all other presets.
             colorSource == "ALBUM_ART" && extractedAlbumColorsJson != null -> {
                 getAlbumArtColorScheme(extractedAlbumColorsJson, darkTheme, themeIntensity)
             }
@@ -343,8 +397,8 @@ fun RhythmTheme(
         SideEffect {
             val window = (view.context as? Activity)?.window ?: return@SideEffect
             val insetsController = WindowCompat.getInsetsController(window, view)
-            insetsController.isAppearanceLightStatusBars = !darkTheme
-            insetsController.isAppearanceLightNavigationBars = !darkTheme
+            insetsController.isAppearanceLightStatusBars = !darkTheme && !isSharinganPalette
+            insetsController.isAppearanceLightNavigationBars = !darkTheme && !isSharinganPalette
         }
     }
 
