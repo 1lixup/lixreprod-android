@@ -476,6 +476,9 @@ class AppSettings private constructor(context: Context) {
         private const val KEY_SHOW_ALPHABET_BAR = "show_alphabet_bar"
         private const val KEY_SHOW_SCROLL_TO_TOP = "show_scroll_to_top"
         
+        // Optional Sharingan Futurista appearance mode
+        private const val KEY_SHARINGAN_FUTURISTA = "sharingan_futurista_enabled"
+
         // App Mode Settings (Local vs Streaming)
         private const val KEY_APP_MODE = "app_mode" // "LOCAL" or "STREAMING"
         private const val KEY_STREAMING_SERVICE = "streaming_service" // "SPOTIFY", "APPLE_MUSIC", etc.
@@ -1218,6 +1221,10 @@ class AppSettings private constructor(context: Context) {
     private val _showScrollToTop = MutableStateFlow(prefs.getBoolean(KEY_SHOW_SCROLL_TO_TOP, false))
     val showScrollToTop: StateFlow<Boolean> = _showScrollToTop.asStateFlow()
     
+    // Sharingan Futurista is opt-in and persists across launches.
+    private val _sharinganFuturistaEnabled = MutableStateFlow(prefs.getBoolean(KEY_SHARINGAN_FUTURISTA, false))
+    val sharinganFuturistaEnabled: StateFlow<Boolean> = _sharinganFuturistaEnabled.asStateFlow()
+
     // App Mode Settings (Local vs Streaming)
     private val _appMode = MutableStateFlow(prefs.getString(KEY_APP_MODE, "LOCAL") ?: "LOCAL")
     val appMode: StateFlow<String> = _appMode.asStateFlow()
@@ -3061,6 +3068,12 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
         _showScrollToTop.value = show
     }
     
+    // Sharingan Futurista setting
+    fun setSharinganFuturistaEnabled(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_SHARINGAN_FUTURISTA, enabled) }
+        _sharinganFuturistaEnabled.value = enabled
+    }
+
     // App Mode setter methods
     fun setAppMode(mode: String) {
         prefs.edit { putString(KEY_APP_MODE, mode) }
