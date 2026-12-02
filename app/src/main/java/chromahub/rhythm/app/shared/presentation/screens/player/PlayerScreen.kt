@@ -422,6 +422,7 @@ fun PlayerScreen(
         }
 
         ExpressivePlayerScreen(
+            sharinganFuturistaEnabled = sharinganFuturistaEnabled,
             song = song,
             isPlaying = isPlaying,
             isFavorite = isFavorite,
