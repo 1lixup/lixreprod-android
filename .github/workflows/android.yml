@@ -108,6 +108,17 @@ jobs:
         APPLE_MUSIC_FALLBACK_TOKEN: ${{ secrets.APPLE_MUSIC_FALLBACK_TOKEN }}
       run: ./gradlew assembleGithubRelease assembleGithubDebug
 
+    - name: Prepare Lixreprod APK files
+      run: |
+        mkdir -p dist
+        find app/build/outputs/apk/github/release app/build/outputs/apk/github/debug -type f -name "*.apk" -print0 | while IFS= read -r -d '' apk; do
+          filename="$(basename "$apk")"
+          filename="${filename/#Rhythm-/Lixreprod-}"
+          cp "$apk" "dist/$filename"
+          echo "Prepared dist/$filename"
+        done
+        test -n "$(find dist -maxdepth 1 -type f -name '*.apk' -print -quit)"
+
     - name: Generate build info
       if: github.event_name == 'pull_request'
       run: |
@@ -119,10 +130,9 @@ jobs:
       if: github.event_name == 'pull_request'
       uses: actions/upload-artifact@v7
       with:
-        name: rhythm-pr-${{ github.event.pull_request.number }}
+        name: lixreprod-pr-${{ github.event.pull_request.number }}
         path: |
-          app/build/outputs/apk/github/release/*.apk
-          app/build/outputs/apk/github/debug/*.apk
+          dist/*.apk
           build_info.txt
         retention-days: 14
     - name: Upload APK artifacts
@@ -130,7 +140,5 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         name: lixreprod-apk-${{ github.run_number }}
-        path: |
-          app/build/outputs/apk/github/release/*.apk
-          app/build/outputs/apk/github/debug/*.apk
+        path: dist/*.apk
         retention-days: 14
