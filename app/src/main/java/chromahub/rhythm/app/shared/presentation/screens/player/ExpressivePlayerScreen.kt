@@ -514,7 +514,8 @@ fun ExpressivePlayerScreen(
 
     val artworkValidation = rememberArtworkValidation(debouncedSong.value?.artworkUri, context)
     val hasValidArtwork = artworkValidation == true
-    val isBackdropEnabled = playerAmbientBackdropEnabled
+    // Sharingan Futurista keeps the album cover as a centered foreground element; do not use it as a full-screen ambient backdrop.
+    val isBackdropEnabled = playerAmbientBackdropEnabled && !sharinganFuturistaEnabled
     val runDynamicBackdrop = isBackdropEnabled &&
         chromahub.rhythm.app.shared.presentation.components.player.FullPlayerRuntimePolicy.shouldRunAmbientEffects(
             backdropEnabled = isBackdropEnabled,
@@ -724,13 +725,13 @@ fun ExpressivePlayerScreen(
     val ambientPlayContainer = if (sharinganFuturistaEnabled) Color(0xFFE60026) else if (isLightArtwork) Color.Black else Color.White
     val ambientPlayContent = if (sharinganFuturistaEnabled) Color.White else if (isLightArtwork) Color.White else Color.Black
     // Acrylic glass: translucent but frosted, never a barely-there wash.
-    val ambientControlContainer = if (sharinganFuturistaEnabled) Color(0x44D20A20) else if (isLightArtwork) Color.Black.copy(alpha = 0.18f) else Color.White.copy(alpha = 0.28f)
+    val ambientControlContainer = if (sharinganFuturistaEnabled) Color(0x5520000A) else if (isLightArtwork) Color.Black.copy(alpha = 0.18f) else Color.White.copy(alpha = 0.28f)
     val ambientControlContent = if (sharinganFuturistaEnabled) Color.White else if (isLightArtwork) Color.Black else Color.White
     // Active/selected controls: brighten the frosted glass on dark artwork, darken it on light artwork.
     val ambientAccentContainer = if (sharinganFuturistaEnabled) Color(0x66E60026) else if (isLightArtwork) Color.Black.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.44f)
     val controlsContainerColor by animateColorAsState(
         targetValue = when {
-            sharinganFuturistaEnabled -> Color(0x44D20A20)
+            sharinganFuturistaEnabled -> Color(0x5520000A)
             useAccentBackground -> accentGlass
             needsDarkSurfaces && isLightArtwork && artColor != null -> Color(
                 red = (artColor.red * 0.3f + 0.65f).coerceIn(0f, 1f),
