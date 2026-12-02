@@ -19,6 +19,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -309,7 +310,8 @@ fun ExpressivePlayerScreen(
     onSleepTimer: () -> Unit = {},
     onAddToPlaylist: () -> Unit = {},
     onShareFile: () -> Unit = {},
-    onEditBottomButtons: () -> Unit = {}
+    onEditBottomButtons: () -> Unit = {},
+    sharinganFuturistaEnabled: Boolean = false
 ) {
     val artworkScale by animateFloatAsState(
         targetValue = if (isPlaying) 1.0f else 0.85f,
@@ -1543,13 +1545,41 @@ fun ExpressivePlayerScreen(
                                         }.copy(fontWeight = FontWeight.Black, letterSpacing = targetLetterSpacing)
                                         Column(verticalArrangement = Arrangement.Center, modifier = Modifier.fillMaxWidth(),
                                             horizontalAlignment = if (playerMergeControlsToBottom) Alignment.CenterHorizontally else Alignment.Start) {
-                                            AutoScrollingTextOnDemand(text = targetTitle, style = targetTextStyle.copy(color = onSurfaceColor),
-                                                gradientEdgeColor = when {
-                                                    showDarkBg -> if (isLightArtwork) Color.White else Color.Black
-                                                    else -> outerBoxBgColor
-                                                },
-                                                modifier = Modifier.fillMaxWidth().clickable { HapticUtils.performHapticFeedback(context, haptic, HapticType.MEDIUM); onSongInfoClick() }, respectGlobalSetting = true,
-                                                textAlign = if (playerMergeControlsToBottom) TextAlign.Center else TextAlign.Start)
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                if (sharinganFuturistaEnabled) {
+                                                    Canvas(modifier = Modifier.size(22.dp)) {
+                                                        val centerX = size.width / 2f
+                                                        val centerY = size.height / 2f
+                                                        val radius = size.minDimension / 2f
+                                                        drawCircle(Color(0xFFE60026), radius = radius)
+                                                        drawCircle(Color(0xFF090708), radius = radius * 0.30f)
+                                                        for (angle in listOf(0f, 120f, 240f)) {
+                                                            val radians = Math.toRadians(angle.toDouble())
+                                                            drawCircle(
+                                                                color = Color(0xFF090708),
+                                                                radius = radius * 0.17f,
+                                                                center = androidx.compose.ui.geometry.Offset(
+                                                                    centerX + kotlin.math.cos(radians).toFloat() * radius * 0.58f,
+                                                                    centerY + kotlin.math.sin(radians).toFloat() * radius * 0.58f
+                                                                )
+                                                            )
+                                                        }
+                                                    }
+                                                }
+                                                Box(modifier = Modifier.weight(1f)) {
+                                                    AutoScrollingTextOnDemand(text = targetTitle, style = targetTextStyle.copy(color = onSurfaceColor),
+                                                        gradientEdgeColor = when {
+                                                            showDarkBg -> if (isLightArtwork) Color.White else Color.Black
+                                                            else -> outerBoxBgColor
+                                                        },
+                                                        modifier = Modifier.fillMaxWidth().clickable { HapticUtils.performHapticFeedback(context, haptic, HapticType.MEDIUM); onSongInfoClick() }, respectGlobalSetting = true,
+                                                        textAlign = if (playerMergeControlsToBottom) TextAlign.Center else TextAlign.Start)
+                                                }
+                                            }
                                             AutoScrollingTextOnDemand(text = targetArtist, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Medium, color = onSurfaceVariantColor),
                                                 gradientEdgeColor = when {
                                                     showDarkBg -> if (isLightArtwork) Color.White else Color.Black
