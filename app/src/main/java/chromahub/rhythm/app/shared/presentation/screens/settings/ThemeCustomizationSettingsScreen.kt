@@ -487,6 +487,16 @@ fun ThemeCustomizationSettingsScreen(onBackClick: () -> Unit) {
                 title = context.getString(R.string.settings_color_customization),
                 items = listOf(
                     SettingItem(
+                        MaterialSymbolIcon("visibility"),
+                        "Modo Sharingan",
+                        "Diseño negro y carmesí; al desactivarlo se restaura tu tema anterior.",
+                        toggleState = customColorScheme.equals("Crimson", ignoreCase = true),
+                        onToggleChange = { enabled ->
+                            HapticUtils.performHapticFeedback(context, haptic, HapticType.LIGHT)
+                            appSettings.setSharinganMode(enabled)
+                        }
+                    ),
+                    SettingItem(
                         MaterialSymbolIcon("colorize"),
                         context.getString(R.string.settings_color_source),
                         when (selectedColorSource) {
