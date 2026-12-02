@@ -238,7 +238,8 @@ class MainActivity : AppCompatActivity() {
                 customFont = customFont,
                 fontSource = fontSource,
                 customFontPath = customFontPath,
-                colorSource = colorSource,
+                // Keep album-art color extraction from overriding the Sharingan crimson theme.
+                colorSource = if (sharinganFuturistaEnabled) "CUSTOM" else colorSource,
                 extractedAlbumColorsJson = extractedAlbumColors,
                 expressiveColors = expressiveColors,
                 themeIntensity = themeIntensity
