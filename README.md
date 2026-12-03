@@ -195,7 +195,7 @@ Built with modern tools and clean architecture:
 
 ## 🌍 Translations
 
-Rhythm is translated into **28+ languages** by the community via **Weblate**. You don't need to write code to contribute — just visit the link below and start translating!
+Lixreprod mantiene las traducciones comunitarias heredadas del proyecto original mediante **Weblate**. You don't need to write code to contribute — just visit the link below and start translating!
 
 <div align="center">
 
@@ -250,6 +250,6 @@ We welcome contributions! See our [CONTRIBUTING.md](https://github.com/cromaguy/
 
 <sub>**License:** [GNU General Public License v3.0](docs/LICENSE)</sub><br>
 <sub>© 2026 Team ChromaHub. All rights reserved.</sub><br>
-<sub>⭐ If Rhythm improved your daily listening, don't forget to star the repository! ⭐</sub>
+<sub>⭐ Si Lixreprod mejora tu experiencia musical, ¡no olvides darle una estrella al repositorio! ⭐</sub>
 
 </div>
