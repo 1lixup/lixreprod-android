@@ -19,6 +19,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -309,7 +310,8 @@ fun ExpressivePlayerScreen(
     onSleepTimer: () -> Unit = {},
     onAddToPlaylist: () -> Unit = {},
     onShareFile: () -> Unit = {},
-    onEditBottomButtons: () -> Unit = {}
+    onEditBottomButtons: () -> Unit = {},
+    sharinganFuturistaEnabled: Boolean = false
 ) {
     val artworkScale by animateFloatAsState(
         targetValue = if (isPlaying) 1.0f else 0.85f,
@@ -512,7 +514,8 @@ fun ExpressivePlayerScreen(
 
     val artworkValidation = rememberArtworkValidation(debouncedSong.value?.artworkUri, context)
     val hasValidArtwork = artworkValidation == true
-    val isBackdropEnabled = playerAmbientBackdropEnabled
+    // Sharingan Futurista keeps the album cover as a centered foreground element; do not use it as a full-screen ambient backdrop.
+    val isBackdropEnabled = playerAmbientBackdropEnabled && !sharinganFuturistaEnabled
     val runDynamicBackdrop = isBackdropEnabled &&
         chromahub.rhythm.app.shared.presentation.components.player.FullPlayerRuntimePolicy.shouldRunAmbientEffects(
             backdropEnabled = isBackdropEnabled,
@@ -536,9 +539,9 @@ fun ExpressivePlayerScreen(
     val showBg = true
     val isDarkTheme = MaterialTheme.colorScheme.background.luminance() < 0.5f
     // Normal (non-ambient) mode palette: strict black & white, theme-aware
-    val monoBg = if (isDarkTheme) Color(0xFF000000) else Color(0xFFFFFFFF)
+    val monoBg = if (sharinganFuturistaEnabled) Color(0xFF090708) else if (isDarkTheme) Color(0xFF000000) else Color(0xFFFFFFFF)
     val monoSurface = if (isDarkTheme) Color(0xFF1C1C1E) else Color(0xFFF2F2F7)
-    val monoFg = if (isDarkTheme) Color(0xFFFFFFFF) else Color(0xFF000000)
+    val monoFg = if (sharinganFuturistaEnabled) Color(0xFFFFFFFF) else if (isDarkTheme) Color(0xFFFFFFFF) else Color(0xFF000000)
     val monoVariant = monoFg.copy(alpha = 0.72f)
     val useAccentBackground = !isBackdropEnabled && playerAccentBackgroundEnabled
     val currentArtworkUri = song?.artworkUri
@@ -719,15 +722,16 @@ fun ExpressivePlayerScreen(
     }
 
     val ambientAlpha = if (isBackdropEnabled) playerAmbientBackdropIntensity else 1f
-    val ambientPlayContainer = if (isLightArtwork) Color.Black else Color.White
-    val ambientPlayContent = if (isLightArtwork) Color.White else Color.Black
+    val ambientPlayContainer = if (sharinganFuturistaEnabled) Color(0xFFE60026) else if (isLightArtwork) Color.Black else Color.White
+    val ambientPlayContent = if (sharinganFuturistaEnabled) Color.White else if (isLightArtwork) Color.White else Color.Black
     // Acrylic glass: translucent but frosted, never a barely-there wash.
-    val ambientControlContainer = if (isLightArtwork) Color.Black.copy(alpha = 0.18f) else Color.White.copy(alpha = 0.28f)
-    val ambientControlContent = if (isLightArtwork) Color.Black else Color.White
+    val ambientControlContainer = if (sharinganFuturistaEnabled) Color(0x5520000A) else if (isLightArtwork) Color.Black.copy(alpha = 0.18f) else Color.White.copy(alpha = 0.28f)
+    val ambientControlContent = if (sharinganFuturistaEnabled) Color.White else if (isLightArtwork) Color.Black else Color.White
     // Active/selected controls: brighten the frosted glass on dark artwork, darken it on light artwork.
-    val ambientAccentContainer = if (isLightArtwork) Color.Black.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.44f)
+    val ambientAccentContainer = if (sharinganFuturistaEnabled) Color(0x66E60026) else if (isLightArtwork) Color.Black.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.44f)
     val controlsContainerColor by animateColorAsState(
         targetValue = when {
+            sharinganFuturistaEnabled -> Color(0x5520000A)
             useAccentBackground -> accentGlass
             needsDarkSurfaces && isLightArtwork && artColor != null -> Color(
                 red = (artColor.red * 0.3f + 0.65f).coerceIn(0f, 1f),
@@ -748,6 +752,7 @@ fun ExpressivePlayerScreen(
     )
     val outerBoxBgColor by animateColorAsState(
         targetValue = when {
+            sharinganFuturistaEnabled -> Color(0xFF090708)
             useAccentBackground -> accentBg
             showDarkBg && hasValidArtwork -> Color.Black
             showDarkBg && !hasValidArtwork -> Color.Transparent
@@ -756,15 +761,16 @@ fun ExpressivePlayerScreen(
         animationSpec = tween(400, easing = FastOutSlowInEasing), label = "outerBoxBgColor"
     )
     val onSurfaceColor by animateColorAsState(
-        targetValue = if (useAccentBackground) accentFg else if (isBackdropEnabled) ambientTextColor else MaterialTheme.colorScheme.onSurface,
+        targetValue = if (sharinganFuturistaEnabled) Color.White else if (useAccentBackground) accentFg else if (isBackdropEnabled) ambientTextColor else MaterialTheme.colorScheme.onSurface,
         animationSpec = tween(400), label = "onSurfaceColor"
     )
     val onSurfaceVariantColor by animateColorAsState(
-        targetValue = if (useAccentBackground) accentFg.copy(alpha = 0.8f) else if (isBackdropEnabled) ambientTextColor.copy(alpha = 0.85f) else MaterialTheme.colorScheme.onSurfaceVariant,
+        targetValue = if (sharinganFuturistaEnabled) Color.White.copy(alpha = 0.72f) else if (useAccentBackground) accentFg.copy(alpha = 0.8f) else if (isBackdropEnabled) ambientTextColor.copy(alpha = 0.85f) else MaterialTheme.colorScheme.onSurfaceVariant,
         animationSpec = tween(400), label = "onSurfaceVariantColor"
     )
     val surfaceContainerColor by animateColorAsState(
         targetValue = when {
+            sharinganFuturistaEnabled -> Color(0x331A0005)
             useAccentBackground -> accentGlass
             needsDarkSurfaces && isLightArtwork && artColor != null -> Color(
                 red = (artColor.red * 0.3f + 0.62f).coerceIn(0f, 1f),
@@ -789,6 +795,7 @@ fun ExpressivePlayerScreen(
     // theme surface.
     val topBarContainerColor by animateColorAsState(
         targetValue = when {
+            sharinganFuturistaEnabled -> Color(0xFF090708)
             useAccentBackground -> lerp(accentBg, accentFg, 0.22f)
             isBackdropEnabled -> controlsContainerColor.copy(alpha = 1f)
             else -> monoBg
@@ -797,6 +804,7 @@ fun ExpressivePlayerScreen(
     )
     val topBarContentColor by animateColorAsState(
         targetValue = when {
+            sharinganFuturistaEnabled -> Color.White
             useAccentBackground -> accentFg
             isBackdropEnabled -> ambientTextColor
             else -> MaterialTheme.colorScheme.onSurface
@@ -804,7 +812,7 @@ fun ExpressivePlayerScreen(
         animationSpec = tween(400), label = "topBarContentColor"
     )
     val primaryColor by animateColorAsState(
-        targetValue = if (useAccentBackground) accentFg else if (isBackdropEnabled) ambientTextColor else MaterialTheme.colorScheme.primary,
+        targetValue = if (sharinganFuturistaEnabled) Color(0xFFE60026) else if (useAccentBackground) accentFg else if (isBackdropEnabled) ambientTextColor else MaterialTheme.colorScheme.primary,
         animationSpec = tween(400), label = "canvasPrimaryColor"
     )
     // "On" state for toggles; the accent container has to flip with the artwork luminance too.
@@ -1543,13 +1551,41 @@ fun ExpressivePlayerScreen(
                                         }.copy(fontWeight = FontWeight.Black, letterSpacing = targetLetterSpacing)
                                         Column(verticalArrangement = Arrangement.Center, modifier = Modifier.fillMaxWidth(),
                                             horizontalAlignment = if (playerMergeControlsToBottom) Alignment.CenterHorizontally else Alignment.Start) {
-                                            AutoScrollingTextOnDemand(text = targetTitle, style = targetTextStyle.copy(color = onSurfaceColor),
-                                                gradientEdgeColor = when {
-                                                    showDarkBg -> if (isLightArtwork) Color.White else Color.Black
-                                                    else -> outerBoxBgColor
-                                                },
-                                                modifier = Modifier.fillMaxWidth().clickable { HapticUtils.performHapticFeedback(context, haptic, HapticType.MEDIUM); onSongInfoClick() }, respectGlobalSetting = true,
-                                                textAlign = if (playerMergeControlsToBottom) TextAlign.Center else TextAlign.Start)
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                if (sharinganFuturistaEnabled) {
+                                                    Canvas(modifier = Modifier.size(22.dp)) {
+                                                        val centerX = size.width / 2f
+                                                        val centerY = size.height / 2f
+                                                        val radius = size.minDimension / 2f
+                                                        drawCircle(Color(0xFFE60026), radius = radius)
+                                                        drawCircle(Color(0xFF090708), radius = radius * 0.30f)
+                                                        for (angle in listOf(0f, 120f, 240f)) {
+                                                            val radians = Math.toRadians(angle.toDouble())
+                                                            drawCircle(
+                                                                color = Color(0xFF090708),
+                                                                radius = radius * 0.17f,
+                                                                center = androidx.compose.ui.geometry.Offset(
+                                                                    centerX + kotlin.math.cos(radians).toFloat() * radius * 0.58f,
+                                                                    centerY + kotlin.math.sin(radians).toFloat() * radius * 0.58f
+                                                                )
+                                                            )
+                                                        }
+                                                    }
+                                                }
+                                                Box(modifier = Modifier.weight(1f)) {
+                                                    AutoScrollingTextOnDemand(text = targetTitle, style = targetTextStyle.copy(color = onSurfaceColor),
+                                                        gradientEdgeColor = when {
+                                                            showDarkBg -> if (isLightArtwork) Color.White else Color.Black
+                                                            else -> outerBoxBgColor
+                                                        },
+                                                        modifier = Modifier.fillMaxWidth().clickable { HapticUtils.performHapticFeedback(context, haptic, HapticType.MEDIUM); onSongInfoClick() }, respectGlobalSetting = true,
+                                                        textAlign = if (playerMergeControlsToBottom) TextAlign.Center else TextAlign.Start)
+                                                }
+                                            }
                                             AutoScrollingTextOnDemand(text = targetArtist, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Medium, color = onSurfaceVariantColor),
                                                 gradientEdgeColor = when {
                                                     showDarkBg -> if (isLightArtwork) Color.White else Color.Black

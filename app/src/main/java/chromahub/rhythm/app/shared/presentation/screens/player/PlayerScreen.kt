@@ -19,6 +19,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import chromahub.rhythm.app.shared.presentation.components.lyrics.FullScreenLyricsView
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -178,6 +181,7 @@ fun PlayerScreen(
     expansionFractionProvider: () -> Float = { expansionFraction }
 ) {
     val playerThemeId by appSettings.playerThemeId.collectAsState()
+    val sharinganFuturistaEnabled by appSettings.sharinganFuturistaEnabled.collectAsState()
     var showFullScreenLyrics by remember { mutableStateOf(false) }
 
     val handleBackNavigation by remember(showFullScreenLyrics, expansionFractionProvider) {
@@ -246,6 +250,24 @@ fun PlayerScreen(
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
+        if (sharinganFuturistaEnabled) {
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                drawRect(color = Color(0xFF090708))
+                val radius = size.minDimension * 0.34f
+                drawCircle(
+                    color = Color(0x44D20A20),
+                    radius = radius,
+                    center = center,
+                    style = Stroke(width = size.minDimension * 0.012f)
+                )
+                drawCircle(
+                    color = Color(0x22D20A20),
+                    radius = radius * 0.78f,
+                    center = center,
+                    style = Stroke(width = size.minDimension * 0.004f)
+                )
+            }
+        }
         if (playerThemeId != "MATERIAL") {
         val haptic = LocalHapticFeedback.current
         val useHoursFormat by appSettings.useHoursInTimeFormat.collectAsState()
@@ -400,6 +422,7 @@ fun PlayerScreen(
         }
 
         ExpressivePlayerScreen(
+            sharinganFuturistaEnabled = sharinganFuturistaEnabled,
             song = song,
             isPlaying = isPlaying,
             isFavorite = isFavorite,
