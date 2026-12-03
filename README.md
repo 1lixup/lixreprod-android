@@ -4,11 +4,11 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/icon.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/icon.png">
-  <img src="assets/icon_full.png" alt="Rhythm Music Player" width="220" style="border-radius: 32px; margin: 20px 0; box-shadow: 0 8px 24px rgba(0,0,0,0.2);">
+  <img src="assets/icon_full.png" alt="Lixreprod Music Player" width="220" style="border-radius: 32px; margin: 20px 0; box-shadow: 0 8px 24px rgba(0,0,0,0.2);">
 </picture>
 
-# Project Rhythm
-**Your Music, Your Rhythm.**
+# Lixreprod
+**Your music, your style.**
 
 <a href="https://trendshift.io/repositories/15217" target="_blank"><img src="https://trendshift.io/api/badge/repositories/15217" alt="cromaguy%2FRhythm | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
 
@@ -31,7 +31,7 @@
 
 ## 💖 Support the Developer
 
-Building and maintaining **Rhythm** is a massive labor of love, provided completely free and open-source. If you love using this app, please consider supporting development!
+Lixreprod is a customized, open-source music player developed from the original Rhythm project. If you enjoy using this app, please consider supporting its development!
 
 <div align="center">
 
@@ -43,9 +43,9 @@ Building and maintaining **Rhythm** is a massive labor of love, provided complet
 
 ---
 
-## ✨ Why Choose Rhythm?
+## ✨ ¿Por qué elegir Lixreprod?
 
-Rhythm is a modern, open-source music player built with **Material 3 Expressive** design. It delivers professional-grade audio with High-Resolution playback, EAC3-JOC/Dolby Atmos via FFmpeg, and completely respects your privacy.
+Lixreprod is a modern, open-source music player based on **Material 3 Expressive**. It delivers high-quality audio, including High-Resolution playback and EAC3-JOC/Dolby Atmos via FFmpeg, while respecting your privacy.
 
 | 🎨 **Design & UI** | 🎵 **Audio Engine** |
 | :--- | :--- |
@@ -58,10 +58,10 @@ Rhythm is a modern, open-source music player built with **Material 3 Expressive*
 | :--- | :--- |
 | **Synced Lyrics:** LRCLib integration with word-by-word highlighting + full-screen view. | **100% FOSS:** Completely open-source with zero tracking. |
 | **Smart Library:** A–Z scroll bar, multi-select batch operations, Album Artists & Dates tabs. | **Offline Capable:** Designed to work flawlessly without the internet. |
-| **Rhythm Stats 2.0:** Comprehensive stats with Overview, Songs, Albums, Artists, History. | **Local First:** Your data and habits stay securely on your device. |
+| **Lixreprod Stats 2.0:** Comprehensive stats with Overview, Songs, Albums, Artists, History. | **Local First:** Your data and habits stay securely on your device. |
 | **Go Mode (Streaming):** Local + server playback (Subsonic, Navidrome, Jellyfin) with nearby-server discovery. | |
-| **Rhythm Go Downloads:** Download streaming tracks for offline playback. | |
-| **Rhythm Guard:** Integrated hearing safety and volume protection. | |
+| **Lixreprod Go Downloads:** Download streaming tracks for offline playback. | |
+| **Lixreprod Guard:** Integrated hearing safety and volume protection. | |
 | **Mono Audio:** Downmix to mono for single-earpiece listening. | |
 | **Foldable Ready:** Posture-aware player layouts that adapt to tabletop, book, and separated-screen postures. | |
 | **Home Screen Widgets:** Multiple layouts including a dedicated Lyrics widget. | |
@@ -141,8 +141,8 @@ Rhythm is a modern, open-source music player built with **Material 3 Expressive*
 <br/><b>🔍 Search</b>
 </td>
 <td align="center">
-<img src="assets/ScreenShots/Tablet/Rhythm_Stats.png" alt="Stats" width="240" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);"/>
-<br/><b>📊 Playback Stats</b>
+<img src="assets/ScreenShots/Tablet/Rhythm_Stats.png" alt="Lixreprod Stats" width="240" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);"/>
+<br/><b>📊 Lixreprod Stats</b>
 </td>
 <td align="center">
 <img src="assets/ScreenShots/Tablet/Settings.png" alt="Settings" width="240" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);"/>
@@ -160,7 +160,7 @@ Rhythm is a modern, open-source music player built with **Material 3 Expressive*
 
 ## 📥 Download & Install
 
-Choose your preferred platform to download the latest version of Rhythm:
+Choose your preferred platform to download the última versión de Lixreprod:
 
 <div align="center">
 
@@ -195,7 +195,7 @@ Built with modern tools and clean architecture:
 
 ## 🌍 Translations
 
-Rhythm is translated into **28+ languages** by the community via **Weblate**. You don't need to write code to contribute — just visit the link below and start translating!
+Lixreprod inherits community translations from the original project through **Weblate**. You don't need to write code to contribute — just visit the link below and start translating!
 
 <div align="center">
 
@@ -250,6 +250,6 @@ We welcome contributions! See our [CONTRIBUTING.md](https://github.com/cromaguy/
 
 <sub>**License:** [GNU General Public License v3.0](docs/LICENSE)</sub><br>
 <sub>© 2026 Team ChromaHub. All rights reserved.</sub><br>
-<sub>⭐ If Rhythm improved your daily listening, don't forget to star the repository! ⭐</sub>
+<sub>⭐ Si Lixreprod mejora tu experiencia musical, ¡no olvides darle una estrella al repositorio! ⭐</sub>
 
 </div>
