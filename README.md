@@ -8,7 +8,7 @@
 </picture>
 
 # Lixreprod
-**Tu música, tu estilo.**
+**Your music, your style.**
 
 <a href="https://trendshift.io/repositories/15217" target="_blank"><img src="https://trendshift.io/api/badge/repositories/15217" alt="cromaguy%2FRhythm | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
 
@@ -31,7 +31,7 @@
 
 ## 💖 Support the Developer
 
-Lixreprod es un reproductor de música de código abierto, personalizado y desarrollado a partir del proyecto original. If you love using this app, please consider supporting development!
+Lixreprod is a customized, open-source music player developed from the original Rhythm project. If you enjoy using this app, please consider supporting its development!
 
 <div align="center">
 
@@ -45,7 +45,7 @@ Lixreprod es un reproductor de música de código abierto, personalizado y desar
 
 ## ✨ ¿Por qué elegir Lixreprod?
 
-Lixreprod es un reproductor de música moderno y de código abierto, basado en **Material 3 Expressive** design. It delivers professional-grade audio with High-Resolution playback, EAC3-JOC/Dolby Atmos via FFmpeg, and completely respects your privacy.
+Lixreprod is a modern, open-source music player based on **Material 3 Expressive**. It delivers high-quality audio, including High-Resolution playback and EAC3-JOC/Dolby Atmos via FFmpeg, while respecting your privacy.
 
 | 🎨 **Design & UI** | 🎵 **Audio Engine** |
 | :--- | :--- |
@@ -195,7 +195,7 @@ Built with modern tools and clean architecture:
 
 ## 🌍 Translations
 
-Lixreprod mantiene las traducciones comunitarias heredadas del proyecto original mediante **Weblate**. You don't need to write code to contribute — just visit the link below and start translating!
+Lixreprod inherits community translations from the original project through **Weblate**. You don't need to write code to contribute — just visit the link below and start translating!
 
 <div align="center">
 
